@@ -38,9 +38,9 @@
 .case-journal-motion {
   display: block;
   min-height: 44px;
-  margin: -30px 0 30px auto;
+  margin: 12px 0 0;
   padding: 8px 0;
-  color: #514363;
+  color: inherit;
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -221,9 +221,6 @@
   }
   .case-journal-intro .case-journal-note {
     margin-top: 25px;
-  }
-  .case-journal-motion {
-    margin: 0 0 24px auto;
   }
   .case-journal-grid {
     grid-template-columns: minmax(0, 1fr);

@@ -87,16 +87,16 @@ const CaseStudies = () => {
             Case Studies<span aria-hidden="true">.</span>
           </h1>
           <p>A collection of projects and ideas brought to life.</p>
+          <button
+            className="case-journal-motion"
+            type="button"
+            onClick={() => setVideosPlaying((playing) => !playing)}
+          >
+            {videosPlaying ? 'Pause videos' : 'Play videos'}
+          </button>
         </div>
         <p className="case-journal-note">a closer look at the work</p>
       </animated.div>
-      <button
-        className="case-journal-motion"
-        type="button"
-        onClick={() => setVideosPlaying((playing) => !playing)}
-      >
-        {videosPlaying ? 'Pause videos' : 'Play videos'}
-      </button>
       <animated.div style={trail[2]} className="case-journal-grid">
         {caseStudyItems.map((item) => (
           <Link className="case-journal-card" key={item.slug} to={`/case-studies/${item.slug}`}>
