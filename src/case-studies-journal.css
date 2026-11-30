@@ -223,17 +223,7 @@
     margin-top: 25px;
   }
   .case-journal-motion {
-    display: block;
-    margin: -30px 0 30px auto;
-    padding: 8px 0;
-    color: #514363;
-    font-size: 14px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .case-journal-motion:focus-visible {
-    outline: 2px solid #736eb0;
-    outline-offset: 4px;
+    margin: 0 0 24px auto;
   }
   .case-journal-grid {
     grid-template-columns: minmax(0, 1fr);
