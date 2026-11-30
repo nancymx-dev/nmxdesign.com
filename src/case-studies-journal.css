@@ -1,0 +1,262 @@
+.case-journal {
+  max-width: 1254px;
+  margin: auto;
+  padding: 76px 32px 100px;
+  color: #253b2b;
+}
+.case-journal-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 55px;
+}
+.case-journal-intro h1 {
+  font-family: 'PF Marlet Display', serif;
+  font-size: clamp(50px, 7vw, 86px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin: 15px 0 20px;
+}
+.case-journal-intro h1 span {
+  color: #aaaadd;
+}
+.case-journal-intro p {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0;
+}
+.case-journal-intro .case-journal-note {
+  font-family: 'PF Marlet Display', serif;
+  font-style: italic;
+  font-size: 19px;
+  color: #514b70;
+  transform: rotate(-4deg);
+  padding-bottom: 8px;
+}
+.case-journal-motion {
+  display: block;
+  min-height: 44px;
+  margin: -30px 0 30px auto;
+  padding: 8px 0;
+  color: #514363;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.case-journal-motion:focus-visible {
+  outline: 2px solid #736eb0;
+  outline-offset: 4px;
+}
+.case-journal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  gap: 48px;
+}
+.case-journal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px 22px 24px;
+  background: #fff8f1;
+  border-radius: 4px;
+  box-shadow:
+    2px 8px 16px #594f4326,
+    1px 2px 4px #594f4314;
+  transform: rotate(-0.8deg);
+  text-decoration: none;
+  transition: transform 0.25s;
+  color: inherit;
+}
+.case-journal-card:nth-child(even) {
+  transform: rotate(0.7deg);
+}
+.case-journal-card:hover {
+  transform: translateY(-5px) rotate(0);
+}
+.case-journal-card:focus-visible {
+  outline: 3px solid #736eb0;
+  outline-offset: 8px;
+}
+.case-journal-tape {
+  position: absolute;
+  z-index: 1;
+  top: -12px;
+  left: calc(50% - 42px);
+  width: 84px;
+  height: 25px;
+  background: #e8e0d9d9;
+  transform: rotate(-3deg);
+  opacity: 0.9;
+}
+.case-journal-card:nth-child(even) .case-journal-tape {
+  transform: rotate(3deg);
+}
+.case-journal-media {
+  position: relative;
+  aspect-ratio: 1.7;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e1e1e1;
+}
+.case-journal-media img,
+.case-journal-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.case-journal-media-crop video {
+  transform: scale(1.04);
+}
+.case-journal-caption {
+  padding: 23px 2px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.case-journal-meta {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #5c5e6c;
+  margin: 0;
+}
+.case-journal-caption h2 {
+  font-family: 'PF Marlet Display', serif;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #665f91;
+  margin: 10px 0;
+}
+.case-journal-description {
+  color: #374151;
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+}
+.case-journal-bottom {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.case-journal-action {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  width: 150px;
+  min-height: 94px;
+  flex: none;
+}
+.case-journal-stamp {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 64px;
+  transform: rotate(-4deg) scale(0.92);
+  transition: transform 0.25s ease-out;
+}
+.case-journal-stamp img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.72;
+  transition: opacity 0.25s ease-out;
+}
+.case-journal-stamp .case-journal-stamp-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.case-journal-action-label {
+  color: #514363;
+  font:
+    italic 600 16px/1.3 Georgia,
+    serif;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.case-journal-card:hover .case-journal-stamp,
+.case-journal-card:focus-visible .case-journal-stamp {
+  transform: rotate(-4deg) scale(1);
+}
+.case-journal-card:hover .case-journal-stamp .case-journal-stamp-hover,
+.case-journal-card:focus-visible .case-journal-stamp .case-journal-stamp-hover {
+  opacity: 1;
+}
+.case-journal-card:hover .case-journal-action-label,
+.case-journal-card:focus-visible .case-journal-action-label {
+  color: #184027;
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (hover: none) {
+  .case-journal-action-label {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 700px) {
+  .case-journal {
+    padding: 56px max(22px, env(safe-area-inset-right)) 70px max(22px, env(safe-area-inset-left));
+  }
+  .case-journal-intro {
+    display: block;
+    margin-bottom: 40px;
+  }
+  .case-journal-intro .case-journal-note {
+    margin-top: 25px;
+  }
+  .case-journal-motion {
+    margin: 0 0 24px auto;
+  }
+  .case-journal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+  .case-journal-card,
+  .case-journal-card:nth-child(even),
+  .case-journal-card:hover {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 16px 16px 20px;
+    transform: none;
+  }
+  .case-journal-caption h2 {
+    font-size: 29px;
+  }
+  .case-journal-action-label {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-journal-card,
+  .case-journal-stamp,
+  .case-journal-stamp img,
+  .case-journal-action-label {
+    transition: none;
+  }
+  .case-journal-motion {
+    display: none;
+  }
+  .case-journal-media video {
+    display: none;
+  }
+}

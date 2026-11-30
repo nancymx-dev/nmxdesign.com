@@ -446,7 +446,7 @@ function Homepage() {
                 src="/Homepage/flower.png"
                 alt=""
                 aria-hidden="true"
-                className="hidden h-14 w-14 rotate-[-12deg] object-contain sm:block"
+                className="h-10 w-10 shrink-0 rotate-[-12deg] object-contain sm:h-14 sm:w-14"
               />
               <p className="font-lindsey text-3xl leading-none text-[#28664F] sm:text-4xl">
                 Let's create meaningful

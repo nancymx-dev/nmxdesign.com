@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="1.1"/></filter>
+    <clipPath id="centre"><circle cx="64" cy="64" r="25"/></clipPath>
+    <ellipse id="petal" cx="64" cy="25" rx="7.5" ry="19"/>
+  </defs>
+  <g filter="url(#ink)" stroke="#88739b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none"><use href="#petal"/><use href="#petal" transform="rotate(30 64 64)"/><use href="#petal" transform="rotate(60 64 64)"/><use href="#petal" transform="rotate(90 64 64)"/><use href="#petal" transform="rotate(120 64 64)"/><use href="#petal" transform="rotate(150 64 64)"/><use href="#petal" transform="rotate(180 64 64)"/><use href="#petal" transform="rotate(210 64 64)"/><use href="#petal" transform="rotate(240 64 64)"/><use href="#petal" transform="rotate(270 64 64)"/><use href="#petal" transform="rotate(300 64 64)"/><use href="#petal" transform="rotate(330 64 64)"/></g>
+    <circle cx="64" cy="64" r="25" fill="#88739b"/>
+    <g clip-path="url(#centre)" fill="none" stroke="#f4eee5" stroke-width="1.5" opacity=".9"><path d="M31 78 Q46 48 67 37 M39 86 Q52 53 75 38 M47 91 Q59 57 83 42 M57 92 Q67 60 91 48 M68 92 Q76 66 96 56"/><path d="M34 49 Q62 43 94 54 M32 57 Q62 51 96 62 M32 66 Q62 59 96 70 M35 75 Q65 67 94 78 M40 84 Q68 76 88 86"/></g>
+
+  </g>
+</svg>

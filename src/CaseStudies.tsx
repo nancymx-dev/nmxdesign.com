@@ -1,5 +1,8 @@
 import { animated, useTrail } from '@react-spring/web';
-import AnimatedCard, { type Project } from './AnimatedCard.tsx';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { type Project } from './AnimatedCard.tsx';
+import './case-studies-journal.css';
 
 const caseStudyItems: Project[] = [
   {
@@ -48,6 +51,28 @@ const caseStudyItems: Project[] = [
 ];
 
 const CaseStudies = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [videosPlaying, setVideosPlaying] = useState(
+    () =>
+      typeof window === 'undefined' ||
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => setVideosPlaying(!reducedMotion.matches);
+    updateMotion();
+    reducedMotion.addEventListener('change', updateMotion);
+    return () => reducedMotion.removeEventListener('change', updateMotion);
+  }, []);
+
+  useEffect(() => {
+    sectionRef.current?.querySelectorAll('video').forEach((video) => {
+      if (videosPlaying) void video.play().catch(() => {});
+      else video.pause();
+    });
+  }, [videosPlaying]);
+
   const trail = useTrail(3, {
     from: { opacity: 0, transform: 'translateY(30px)' },
     to: { opacity: 1, transform: 'translateY(0px)' },
@@ -55,22 +80,65 @@ const CaseStudies = () => {
   });
 
   return (
-    <animated.div style={trail[0]} className="h-full p-4 md:p-12">
-      <animated.h1
-        style={trail[1]}
-        className="mb-12 text-center font-pfMarlet text-5xl font-medium text-gray-700"
+    <animated.section ref={sectionRef} style={trail[0]} className="case-journal">
+      <animated.div style={trail[1]} className="case-journal-intro">
+        <div>
+          <h1>
+            Case Studies<span aria-hidden="true">.</span>
+          </h1>
+          <p>A collection of projects and ideas brought to life.</p>
+        </div>
+        <p className="case-journal-note">a closer look at the work</p>
+      </animated.div>
+      <button
+        className="case-journal-motion"
+        type="button"
+        onClick={() => setVideosPlaying((playing) => !playing)}
       >
-        Case Studies
-      </animated.h1>
-      <animated.div
-        style={trail[2]}
-        className="mx-auto grid h-full max-w-6xl grid-cols-1 gap-10 md:grid-cols-2"
-      >
-        {caseStudyItems.map((item, index) => (
-          <AnimatedCard key={item.slug || index} item={item} />
+        {videosPlaying ? 'Pause videos' : 'Play videos'}
+      </button>
+      <animated.div style={trail[2]} className="case-journal-grid">
+        {caseStudyItems.map((item) => (
+          <Link className="case-journal-card" key={item.slug} to={`/case-studies/${item.slug}`}>
+            <span className="case-journal-tape" aria-hidden="true" />
+            <div
+              className={`case-journal-media ${item.slug === 'apex-wrapped' || item.slug === 'modc' ? 'case-journal-media-crop' : ''}`}
+            >
+              {item.display_photo && <img src={item.display_photo} alt="" loading="lazy" />}
+              {item.hover_video && (
+                <video
+                  src={item.hover_video}
+                  poster={item.display_photo}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-hidden="true"
+                />
+              )}
+            </div>
+            <div className="case-journal-caption">
+              {item.tags && <p className="case-journal-meta">{item.tags.join(' · ')}</p>}
+              <h2>{item.title}</h2>
+              <p className="case-journal-description">{item.description}</p>
+              <div className="case-journal-bottom">
+                <span className="case-journal-action">
+                  <span className="case-journal-stamp" aria-hidden="true">
+                    <img src="/sunflower-stamp.svg" alt="" />
+                    <img
+                      className="case-journal-stamp-hover"
+                      src="/sunflower-stamp-hover.svg"
+                      alt=""
+                    />
+                  </span>
+                  <span className="case-journal-action-label">View case study</span>
+                </span>
+              </div>
+            </div>
+          </Link>
         ))}
       </animated.div>
-    </animated.div>
+    </animated.section>
   );
 };
 
