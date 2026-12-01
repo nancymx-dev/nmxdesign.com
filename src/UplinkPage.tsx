@@ -1,9 +1,14 @@
+import CaseStudyLayout from './case-studies/shared/CaseStudyLayout';
+import ImpactStats, { AnimatedNumber } from './case-studies/shared/ImpactStats';
 import { animated, useTrail } from '@react-spring/web';
 import { Link } from 'react-router-dom';
-import OptimizedImage from './components/OptimizedImage';
-import ClickableImage from './components/ClickableImage';
+import CaseStudyMedia from './case-studies/shared/CaseStudyMedia';
 
 // Click-to-zoom image component is now shared
+
+function UplinkImage({ src, alt, caption, className }: { src: string; alt: string; caption?: string; className?: string }) {
+  return <figure className={className}><CaseStudyMedia media={{ type: 'image', src, alt }} />{caption && <figcaption>{caption}</figcaption>}</figure>;
+}
 
 const UplinkPage = () => {
   const trail = useTrail(15, {
@@ -14,26 +19,18 @@ const UplinkPage = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#FFF6ED]/60 m-4 md:m-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Back Button */}
-        <animated.div style={trail[0]} className="mb-8">
-          <Link to="/case-studies" className="text-[#AAAADD] hover:underline font-bold text-lg">
-            ← Back to Case Studies
-          </Link>
-        </animated.div>
-
+    <CaseStudyLayout chapters={[{id:'overview',label:'Overview'},{id:'current-state',label:'Current State'},{id:'problem-analysis',label:'Problem Analysis'},{id:'research',label:'Research'},{id:'exploration',label:'Exploration'},{id:'design',label:'Design'},{id:'dashboard',label:'Dashboard'},{id:'features',label:'Features'},{id:'iterations',label:'Iterations'},{id:'outcomes',label:'Outcomes'},{id:'learnings',label:'Learnings'}]}>
+    <div className="case-study-legacy uplink-case-study">
+      <div className="case-study-legacy-inner">
         {/* Hero Section */}
-        <animated.div style={trail[1]} className="mb-16">
-          <h1 className="mb-6 font-pfMarlet text-6xl font-medium text-gray-700">Uplinked</h1>
-          <OptimizedImage
-            src="/uplinked/FinalDashboard.jpg"
-            alt="Final Uplinked dashboard design"
-            className="w-full rounded-xl shadow-lg mt-2 mb-8"
-            aspectRatio="16/10"
-            loading="eager"
-            fit="contain"
-          />
+        <animated.div id="overview" style={trail[1]} className="mb-16">
+          <Link to="/case-studies" className="case-study-eyebrow">Case Study</Link>
+          <h1 className="mb-6 font-pfMarlet text-6xl text-gray-700">Uplinked</h1>
+          <div className="case-study-stats-grid">
+            <ImpactStats><AnimatedNumber value={100} suffix="s+" /> guards employed internally</ImpactStats>
+            <ImpactStats><AnimatedNumber value={100} suffix="s+" /> more guards available on demand from suppliers</ImpactStats>
+          </div>
+          <CaseStudyMedia media={{ type: 'image', src: '/uplinked/FinalDashboard.jpg', alt: 'Final Uplinked dashboard design' }} />
           <div className="grid md:grid-cols-2 gap-8 text-lg">
             <div>
               <h3 className="font-bold text-[#AAAADD] mb-2">Challenge</h3>
@@ -78,7 +75,7 @@ const UplinkPage = () => {
         </animated.div>
 
         {/* The Current State */}
-        <animated.div style={trail[2]} className="mb-16">
+        <animated.div id="current-state" style={trail[2]} className="mb-16">
           <h2 className="text-4xl font-bold mb-6 font-pfMarlet text-gray-700">
             The Current State of Uplinked
           </h2>
@@ -117,13 +114,13 @@ const UplinkPage = () => {
             </ol>
 
             <div className="grid md:grid-cols-2 gap-8 mt-8">
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/mobile.PNG"
                 alt="Mobile Application Interface"
                 caption="Mobile app for guards to check in/out and manage shifts"
                 className="max-w-sm mx-auto"
               />
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/desktop.png"
                 alt="Desktop Web Application"
                 caption="Admin web dashboard for workforce management"
@@ -133,7 +130,7 @@ const UplinkPage = () => {
         </animated.div>
 
         {/* Problem Analysis */}
-        <animated.div style={trail[3]} className="mb-16">
+        <animated.div id="problem-analysis" style={trail[3]} className="mb-16">
           <h2 className="text-4xl font-bold mb-6 font-pfMarlet text-gray-700">Problem Analysis</h2>
 
           <div>
@@ -144,7 +141,7 @@ const UplinkPage = () => {
               The existing dashboard and home page navigation was confusing.
             </p>
 
-            <ClickableImage
+            <UplinkImage
               src="/uplinked/currentDashboard.png"
               alt="Current Dashboard Interface"
               caption="The existing dashboard - more of a navigation pane than an informational dashboard"
@@ -162,7 +159,7 @@ const UplinkPage = () => {
               navigation flow. The full map of this dashboard's navigation flow is shown below.
             </p>
 
-            <ClickableImage
+            <UplinkImage
               src="/uplinked/flowchart.jpg"
               alt="Navigation Flow Chart"
               caption="Complete workflow analysis showing redundant paths and inefficient user journeys"
@@ -171,7 +168,7 @@ const UplinkPage = () => {
         </animated.div>
 
         {/* User Research & Requirements */}
-        <animated.div style={trail[4]} className="mb-16">
+        <animated.div id="research" style={trail[4]} className="mb-16">
           <h2 className="text-4xl font-bold mb-6 font-pfMarlet text-gray-700">
             Exploration - User Research & Requirements Gathering
           </h2>
@@ -187,12 +184,12 @@ const UplinkPage = () => {
             </p>
 
             <div className="grid md:grid-cols-2 gap-6 mb-8">
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/initialNotes.png"
                 alt="Initial brainstorming session notes"
                 caption="Notes on all the potential use cases and requirements gathering"
               />
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/sectionsForGuards.png"
                 alt="Requirements mapping for guards"
                 caption="Mapping out key requirements for different user types"
@@ -237,22 +234,22 @@ const UplinkPage = () => {
             </p>
 
             <div className="grid grid-cols-2 gap-4">
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/section1.png"
                 alt="Design Notes - Section 1"
                 caption="Shift assignment concepts"
               />
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/section2.png"
                 alt="Design Notes - Section 2"
                 caption="Employee status indicators"
               />
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/section3.png"
                 alt="Design Notes - Section 3"
                 caption="Alert system design"
               />
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/section4.png"
                 alt="Design Notes - Section 4"
                 caption="Task management workflow"
@@ -262,7 +259,7 @@ const UplinkPage = () => {
         </animated.div>
 
         {/* Wireframes Section */}
-        <animated.div style={trail[5]} className="mb-16">
+        <animated.div id="exploration" style={trail[5]} className="mb-16">
           <h2 className="text-4xl font-bold mb-6 font-pfMarlet text-gray-700">
             Make - Initial Wireframes
           </h2>
@@ -280,7 +277,7 @@ const UplinkPage = () => {
               them on the screen to get a sense of scale and construct an information hierarchy.
             </p>
 
-            <ClickableImage
+            <UplinkImage
               src="/uplinked/wireframes1.png"
               alt="Initial Component Layout"
               caption="First iteration - mapping out dashboard components and their relative importance"
@@ -293,13 +290,13 @@ const UplinkPage = () => {
             </p>
 
             <div className="space-y-6">
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/wireframesv2.png"
                 alt="Wireframe Iteration"
                 caption="Refined iteration - optimizing component placement and sizing"
               />
 
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/wireframesALL.png"
                 alt="Final Wireframes"
                 caption="Complete wireframe set - different options for component arrangements"
@@ -316,7 +313,7 @@ const UplinkPage = () => {
         </animated.div>
 
         {/* Design Iterations */}
-        <animated.div style={trail[6]} className="mb-16">
+        <animated.div id="design" style={trail[6]} className="mb-16">
           <h2 className="text-4xl font-bold mb-6 font-pfMarlet text-gray-700">
             Layout Strategy & Design Decisions
           </h2>
@@ -329,17 +326,17 @@ const UplinkPage = () => {
             </p>
 
             <div className="grid md:grid-cols-3 gap-6 mb-8">
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/noscrollLayout.jpeg"
                 alt="No Scroll Layout Option"
                 caption="No scroll version - fixed viewport approach"
               />
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/scrollBar.jpeg"
                 alt="Scroll Layout Option"
                 caption="Scroll version - expandable content areas"
               />
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/tabOption.jpeg"
                 alt="Tab Layout Option"
                 caption="Tab version - segmented information architecture"
@@ -366,7 +363,7 @@ const UplinkPage = () => {
         </animated.div>
 
         {/* Design Evolution */}
-        <animated.div style={trail[7]} className="mb-16">
+        <animated.div id="dashboard" style={trail[7]} className="mb-16">
           <h2 className="text-4xl font-bold mb-6 font-pfMarlet text-gray-700">
             Design Evolution & Card Development
           </h2>
@@ -383,12 +380,12 @@ const UplinkPage = () => {
             </h3>
 
             <div className="grid md:grid-cols-2 gap-8 mb-8">
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/cardDesignsDrawings1.png"
                 alt="Card Design Drawings Version 1"
                 caption="Initial card design concepts - exploring data visualization approaches"
               />
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/cardDesignsDrawings2.png"
                 alt="Card Design Drawings Version 2"
                 caption="Refined card designs - simplified information display"
@@ -401,7 +398,7 @@ const UplinkPage = () => {
               information more digestible and actionable for administrators.
             </p>
 
-            <ClickableImage
+            <UplinkImage
               src="/uplinked/higherFidelityCardDesigns.png"
               alt="Higher Fidelity Card Designs"
               caption="Evolved card designs with clearer information hierarchy and visual treatment"
@@ -410,7 +407,7 @@ const UplinkPage = () => {
         </animated.div>
 
         {/* Progressive Fidelity */}
-        <animated.div style={trail[8]} className="mb-16">
+        <animated.div id="features" style={trail[8]} className="mb-16">
           <h2 className="text-4xl font-bold mb-6 font-pfMarlet text-gray-700">
             Progressive Fidelity Development
           </h2>
@@ -425,7 +422,7 @@ const UplinkPage = () => {
             <h3 className="text-2xl font-bold mb-4 font-pfMarlet text-[#AAAADD]">
               Low-Fidelity Foundation
             </h3>
-            <ClickableImage
+            <UplinkImage
               src="/uplinked/lowFidelityDashboardWeb.png"
               alt="Low Fidelity Dashboard"
               caption="Low-fidelity web dashboard establishing core layout and component structure"
@@ -434,7 +431,7 @@ const UplinkPage = () => {
             <h3 className="text-2xl font-bold mb-4 mt-8 font-pfMarlet text-[#AAAADD]">
               Medium-Fidelity Refinement
             </h3>
-            <ClickableImage
+            <UplinkImage
               src="/uplinked/mediumFidelity.png"
               alt="Medium Fidelity Dashboard"
               caption="Medium-fidelity iteration with initial visual design and content structure"
@@ -444,7 +441,7 @@ const UplinkPage = () => {
         </animated.div>
 
         {/* Final High-Fidelity Designs */}
-        <animated.div style={trail[9]} className="mb-16">
+        <animated.div id="iterations" style={trail[9]} className="mb-16">
           <h2 className="text-4xl font-bold mb-6 font-pfMarlet text-gray-700">
             Refined Final Design (Iteration 2)
           </h2>
@@ -460,12 +457,12 @@ const UplinkPage = () => {
               Iteration 1 – High-Fidelity Baseline (Desktop + Mobile)
             </h3>
             <div className="grid md:grid-cols-2 gap-8 mb-6">
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/final_desktop.jpeg"
                 alt="Iteration 1 desktop dashboard design"
                 caption="Iteration 1 desktop dashboard design"
               />
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/final_mobile.jpeg"
                 alt="Iteration 1 mobile dashboard design"
                 caption="Iteration 1 mobile dashboard design"
@@ -480,7 +477,7 @@ const UplinkPage = () => {
             <h3 className="text-2xl font-bold mb-4 font-pfMarlet text-[#AAAADD]">
               Iteration 2 – Modernised Final Dashboard
             </h3>
-            <ClickableImage
+            <UplinkImage
               src="/uplinked/FinalDashboardDesign.png"
               alt="Iteration 2 refined dashboard design"
               caption="Iteration 2 refined dashboard design"
@@ -497,7 +494,7 @@ const UplinkPage = () => {
                   <li>Refined alignment and density for data-heavy sections</li>
                 </ul>
               </div>
-              <ClickableImage
+              <UplinkImage
                 src="/uplinked/FinalDashboard.jpg"
                 alt="Final Uplinked dashboard design"
                 caption="Final Uplinked dashboard design"
@@ -507,13 +504,13 @@ const UplinkPage = () => {
         </animated.div>
 
         {/* Future Plan for Uplinked */}
-        <animated.div style={trail[10]} className="mb-16">
+        <animated.div id="outcomes" style={trail[10]} className="mb-16">
           <h2 className="text-4xl font-bold mb-6 font-pfMarlet text-gray-700">
             Future plan for Uplinked
           </h2>
 
           <div className="bg-white/60 p-8 rounded-xl border border-gray-200 shadow-sm">
-            <ClickableImage
+            <UplinkImage
               src="/uplinked/Future_featureplan_uplinked.jpg"
               alt="Future plan for Uplinked"
               caption="Future plan for Uplinked"
@@ -577,7 +574,7 @@ const UplinkPage = () => {
         </animated.div>
 
         {/* Impact & Learnings */}
-        <animated.div style={trail[11]} className="mb-16">
+        <animated.div id="learnings" style={trail[11]} className="mb-16">
           <h2 className="text-4xl font-bold mb-6 font-pfMarlet text-gray-700">
             Impact & Learnings
           </h2>
@@ -621,6 +618,7 @@ const UplinkPage = () => {
         </animated.div>
       </div>
     </div>
+    </CaseStudyLayout>
   );
 };
 

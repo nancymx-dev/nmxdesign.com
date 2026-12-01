@@ -47,7 +47,7 @@ interface NavLinkProps {
 export const NavLink = ({ label, isActive, className, onClick, scale = 1 }: NavLinkProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const showIndicator = isActive || isHovered;
-  const href = `/${label}`;
+  const href = label === 'home' ? '/' : `/${label}`;
   const requiresDocumentNavigation = href === '/case-studies';
   const displayLabel =
     label === 'ai-lab'
@@ -66,6 +66,7 @@ export const NavLink = ({ label, isActive, className, onClick, scale = 1 }: NavL
     onMouseEnter: () => setIsHovered(true),
     onMouseLeave: () => setIsHovered(false),
     onClick,
+    'aria-current': isActive ? ('page' as const) : undefined,
   };
 
   const content = (

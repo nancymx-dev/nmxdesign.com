@@ -1,8 +1,9 @@
+import CaseStudyLayout from './case-studies/shared/CaseStudyLayout';
+import ImpactStats, { AnimatedNumber } from './case-studies/shared/ImpactStats';
 import { animated, useTrail } from '@react-spring/web';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import OptimizedImage from './components/OptimizedImage';
-import ClickableImage from './components/ClickableImage';
+import CaseStudyMedia from './case-studies/shared/CaseStudyMedia';
 import { FiArrowLeft, FiArrowRight, FiDownload } from 'react-icons/fi';
 import { Document, Page, pdfjs } from 'react-pdf';
 
@@ -15,6 +16,10 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 ).toString();
 
 // Click-to-zoom image component is now shared
+
+function JiraImage({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+  return <figure><CaseStudyMedia media={{ type: 'image', src, alt }} />{caption && <figcaption className="jira-image-caption">{caption}</figcaption>}</figure>;
+}
 
 const JiraPlaybookPage = () => {
   const trail = useTrail(15, {
@@ -35,7 +40,7 @@ const JiraPlaybookPage = () => {
     if (!el) return;
     const ro = new ResizeObserver(() => {
       const w = el.clientWidth;
-      setPageWidth(Math.min(800, Math.max(320, w - 24)));
+      setPageWidth(Math.min(800, Math.max(1, w - 24)));
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -57,28 +62,17 @@ const JiraPlaybookPage = () => {
   const pdfPath = '/jiraplaybook/Jira_Playbook.pdf';
 
   return (
-    <div className="min-h-screen bg-[#FFF6ED]/60 m-4 md:m-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Back Button */}
-        <animated.div style={trail[0]} className="mb-8">
-          <Link to="/case-studies" className="text-[#AAAADD] hover:underline font-bold text-lg">
-            ← Back to Case Studies
-          </Link>
-        </animated.div>
-
+    <CaseStudyLayout chapters={[{id:'overview',label:'Overview'},{id:'problem',label:'Problem'},{id:'discovery',label:'Research & Discovery'},{id:'research',label:'Survey Research'},{id:'solution',label:'Solutions & Workflow'},{id:'impact',label:'Impact & Reflection'},{id:'complete',label:'Complete Case Study'}]}>
+    <div className="case-study-legacy jira-case-study">
+      <div className="case-study-legacy-inner">
         {/* Hero Section */}
-        <animated.div style={trail[1]} className="mb-16">
-          <h1 className="mb-6 font-pfMarlet text-6xl font-medium text-gray-700">
+        <animated.div id="overview" style={trail[1]} className="mb-16">
+          <Link to="/case-studies" className="case-study-eyebrow">Case Study</Link>
+          <h1 className="mb-6 font-pfMarlet text-6xl text-gray-700">
             Jira Playbook for Designers
           </h1>
-          <OptimizedImage
-            src="/jiraplaybook/DisplayimageJiraplaybook.jpg"
-            alt="Jira Playbook case study header image"
-            className="w-full rounded-xl shadow-lg mt-2 mb-8"
-            aspectRatio="16/9"
-            loading="eager"
-            fit="cover"
-          />
+          <ImpactStats><AnimatedNumber value={50} suffix="+" /> designers at Atlassian use this playbook.</ImpactStats>
+          <JiraImage src="/jiraplaybook/DisplayimageJiraplaybook.jpg" alt="Jira Playbook case study header image" />
 
           <div className="grid text-lg md:grid-cols-2 md:grid-rows-2 gap-x-8 gap-y-1 items-start">
             {/* Row 1 */}
@@ -136,7 +130,7 @@ const JiraPlaybookPage = () => {
         </animated.div>
 
         {/* The Problem */}
-        <animated.section style={trail[3]} className="mb-16">
+        <animated.section id="problem" style={trail[3]} className="mb-16">
           <h2 className="text-4xl font-bold text-gray-700 mb-8 font-pfMarlet">
             What Problem Are We Solving?
           </h2>
@@ -215,7 +209,7 @@ const JiraPlaybookPage = () => {
         </animated.section>
 
         {/* Research & Discovery */}
-        <animated.section style={trail[4]} className="mb-16">
+        <animated.section id="discovery" style={trail[4]} className="mb-16">
           <h2 className="text-4xl font-bold text-gray-700 mb-8 font-pfMarlet">
             Research &amp; Discovery
           </h2>
@@ -259,12 +253,12 @@ const JiraPlaybookPage = () => {
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-8 mt-4">
-                  <ClickableImage
+                  <JiraImage
                     src="/jiraplaybook/Workshopalignment.png"
                     alt="Workshop alignment"
                     caption="Workshop alignment activities and stakeholder feedback"
                   />
-                  <ClickableImage
+                  <JiraImage
                     src="/jiraplaybook/alignmentmeeting1.png"
                     alt="Alignment meeting outcomes"
                     caption="Key decisions and next steps from alignment sessions"
@@ -300,7 +294,7 @@ const JiraPlaybookPage = () => {
         </animated.section>
 
         {/* Survey Research */}
-        <animated.section style={trail[5]} className="mb-16">
+        <animated.section id="research" style={trail[5]} className="mb-16">
           <h2 className="text-4xl font-bold text-gray-700 mb-8 font-pfMarlet">Survey Research</h2>
           <div className="space-y-8">
             <div>
@@ -311,7 +305,7 @@ const JiraPlaybookPage = () => {
                 best practices and potential areas for improvement.
               </p>
 
-              <ClickableImage
+              <JiraImage
                 src="/jiraplaybook/surveyplanning.png"
                 alt="Survey planning brainstorm"
                 caption="Brainstorm session for survey design and key questions"
@@ -378,7 +372,7 @@ const JiraPlaybookPage = () => {
         </animated.section>
 
         {/* Solutions & Workflow */}
-        <animated.section style={trail[6]} className="mb-16">
+        <animated.section id="solution" style={trail[6]} className="mb-16">
           <h2 className="text-4xl font-bold text-gray-700 mb-8 font-pfMarlet">
             Solutions & Workflow Design
           </h2>
@@ -392,7 +386,7 @@ const JiraPlaybookPage = () => {
                 best approach.
               </p>
 
-              <ClickableImage
+              <JiraImage
                 src="/jiraplaybook/alignmentmeeting2.png"
                 alt="Workflow options and decision matrix"
                 caption="Comparing workflow options: Scrum vs Kanban approaches"
@@ -450,7 +444,7 @@ const JiraPlaybookPage = () => {
         </animated.section>
 
         {/* Impact & Reflection */}
-        <animated.section style={trail[7]} className="mb-16">
+        <animated.section id="impact" style={trail[7]} className="mb-16">
           <h2 className="text-4xl font-bold text-gray-700 mb-8 font-pfMarlet">
             Impact & Reflection
           </h2>
@@ -523,7 +517,7 @@ const JiraPlaybookPage = () => {
         </animated.section>
 
         {/* Playbook Content */}
-        <animated.section style={trail[8]} className="mb-16">
+        <animated.section id="complete" style={trail[8]} className="mb-16">
           <h2 className="text-4xl font-bold text-gray-700 mb-6 font-pfMarlet">
             Complete Case Study
           </h2>
@@ -608,6 +602,7 @@ const JiraPlaybookPage = () => {
         </animated.div>
       </div>
     </div>
+    </CaseStudyLayout>
   );
 };
 

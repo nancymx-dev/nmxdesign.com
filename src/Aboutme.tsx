@@ -18,7 +18,7 @@ function Aboutme() {
                 className="h-[1.2em] w-[1.2em] align-middle sm:h-[1.3em] sm:w-[1.3em]"
               />
             </h2>
-            <div className="relative mx-auto w-72 sm:w-80">
+            <div className="relative mx-auto w-72 max-w-full sm:w-80">
               <img
                 src="/Homepage/Papertape.png"
                 alt=""
@@ -49,7 +49,7 @@ function Aboutme() {
                 className="h-[1.2em] w-[1.2em] align-middle sm:h-[1.3em] sm:w-[1.3em]"
               />
             </h2>
-            <div className="relative mx-auto w-72 sm:w-80">
+            <div className="relative mx-auto w-72 max-w-full sm:w-80">
               <img
                 src="/Homepage/Papertape.png"
                 alt=""
@@ -58,7 +58,7 @@ function Aboutme() {
               />
               <div className="mt-4 h-64 w-full overflow-hidden rounded-md sm:h-72">
                 <img
-                  src="/Homepage/Experimenterphoto.jpg"
+                  src="/Aboutme/Experimenterphoto.webp"
                   alt="Planning experiments on paper"
                   className="h-full w-full object-cover"
                   loading="lazy"
@@ -78,7 +78,7 @@ function Aboutme() {
                 className="h-[1.2em] w-[1.2em] align-middle sm:h-[1.3em] sm:w-[1.3em]"
               />
             </h2>
-            <div className="relative mx-auto w-72 sm:w-80">
+            <div className="relative mx-auto w-72 max-w-full sm:w-80">
               <img
                 src="/Homepage/Papertape.png"
                 alt=""

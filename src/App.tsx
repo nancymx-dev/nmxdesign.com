@@ -2,20 +2,27 @@ import { animated, useTransition } from '@react-spring/web';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation, useOutlet } from 'react-router-dom';
 import { NavLink } from './components/Navlink.tsx';
+import { FiChevronDown } from 'react-icons/fi';
 
 function App() {
   const sections = ['case-studies', 'ai-lab', 'resume', 'aboutme'];
   const location = useLocation();
   const isHomepageRoute = location.pathname === '/';
+  const mobilePageLabel = isHomepageRoute ? 'Home'
+    : location.pathname === '/case-studies' || location.pathname.startsWith('/case-studies/') ? 'Case Studies'
+    : location.pathname === '/ai-lab' || location.pathname.startsWith('/ai-lab/') ? 'AI Lab'
+    : location.pathname === '/resume' ? 'Resume'
+    : location.pathname === '/aboutme' ? 'About me'
+    : 'Menu';
   const isAiLabRoute = location.pathname === '/ai-lab' || location.pathname.startsWith('/ai-lab/');
-  const isStickyDeckRoute =
+  const isApexDeckRoute =
+    location.pathname === '/case-studies/modc' ||
+    location.pathname === '/case-studies/uplinked' ||
+    location.pathname === '/case-studies/jiraplaybook' ||
     location.pathname === '/case-studies/apex-wrapped' ||
     location.pathname === '/case-studies/apexwrapped' ||
-    location.pathname === '/case-studies/modc' ||
     location.pathname === '/case-study/apex-wrapped' ||
-    location.pathname === '/case-study/apexwrapped' ||
-    location.pathname === '/case-study/modc' ||
-    location.pathname === '/portfolio/modc';
+    location.pathname === '/case-study/apexwrapped';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const currentOutlet = useOutlet();
   const shellRef = useRef<HTMLDivElement | null>(null);
@@ -33,22 +40,16 @@ function App() {
     key: location.pathname,
   });
 
-  const menuTransition = useTransition(isMenuOpen, {
-    from: { transform: 'translateY(-100%)', opacity: 0 },
-    enter: { transform: 'translateY(0%)', opacity: 1 },
-    leave: { transform: 'translateY(-100%)', opacity: 0 },
-    config: { tension: 220, friction: 24 },
-  });
-
   useEffect(() => {
     window.scrollTo(0, 0);
+    setIsMenuOpen(false);
+  }, [location.pathname]);
 
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-  }, [isMenuOpen, location]);
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setIsMenuOpen(false); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useLayoutEffect(() => {
     if (!shellRef.current || !navRef.current) return;
@@ -82,22 +83,23 @@ function App() {
   return (
     <div
       ref={shellRef}
-      className="w-full min-h-screen flex flex-col relative"
+      className="site-shell w-full min-w-0 max-w-full min-h-screen flex flex-col relative"
       style={{
         backgroundColor: '#FFF6ED',
       }}
     >
-      {isAiLabRoute ? null : <div className="grid-background" aria-hidden="true" />}
-      <div className="relative z-10">
+      {isAiLabRoute ? null : <div className={`grid-background${location.pathname.startsWith('/case-studies/') ? ' grid-background-case-study' : ''}`} aria-hidden="true" />}
+      <div className="relative z-10 min-w-0 w-full max-w-full">
         <nav
           ref={navRef}
-          className={`w-full flex items-center justify-between p-4 pr-8 bg-[#FFF6ED] sticky top-0 z-20 font-pfMarlet ${isStickyDeckRoute ? '' : 'backdrop-blur-sm'}`}
+          className={`site-navigation w-full min-w-0 max-w-full box-border flex items-center justify-between p-4 pr-8 bg-[#FFF6ED] sticky top-0 z-20 font-pfMarlet ${isApexDeckRoute ? '' : 'backdrop-blur-sm'}`}
         >
-          <Link to={'/'} className="z-30">
-            <div className="font-pfMarletItalic text-[#AAAADD]">NMX DESIGN</div>
+          <Link to={'/'} className="z-30" aria-label="NMX Design home">
+            <img src="/favicon.svg" alt="" className="mobile-brand-icon block sm:hidden" />
+            <span className="hidden font-pfMarletItalic text-[#AAAADD] sm:block">NMX DESIGN</span>
           </Link>
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="sm:hidden text-2xl z-30">
-            {isMenuOpen ? '✕' : '☰'}
+          <button type="button" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-expanded={isMenuOpen} aria-controls="mobile-navigation" className="mobile-nav-toggle sm:hidden">
+            <span>{mobilePageLabel}</span><FiChevronDown aria-hidden="true" className="mobile-nav-chevron" />
           </button>
 
           <div className="hidden sm:flex sm:flex-row sm:items-center sm:space-x-6 gap-4">
@@ -106,54 +108,22 @@ function App() {
             ))}
           </div>
         </nav>
-        {menuTransition(
-          (style, item) =>
-            item && (
-              <animated.div
-                className="sm:hidden fixed inset-0 z-20 flex flex-col items-center justify-center space-y-4 bg-[#FFF6ED] h-screen"
-                style={style}
-              >
-                <button
-                  onClick={() => setIsMenuOpen(false)}
-                  className="absolute top-4 right-4 text-3xl"
-                >
-                  ✕
-                </button>
-                <div
-                  className="flex flex-col items-center space-y-6"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {sections.map((label) => (
-                    <NavLink
-                      key={label}
-                      label={label}
-                      isActive={location.pathname.includes(label)}
-                      className="text-3xl font-pfMarlet"
-                      onClick={() => setIsMenuOpen(false)}
-                      scale={1.7}
-                    />
-                  ))}
-                </div>
-              </animated.div>
-            ),
-        )}
+        {isMenuOpen && <div id="mobile-navigation" className="mobile-nav-dropdown sm:hidden">
+          <NavLink label="home" isActive={isHomepageRoute} onClick={() => setIsMenuOpen(false)} />
+          {sections.map(label => <NavLink key={label} label={label} isActive={location.pathname.includes(label)} onClick={() => setIsMenuOpen(false)} />)}
+        </div>}
 
         <main
-          className={`relative w-full flex-grow ${
-            isStickyDeckRoute
-              ? 'overflow-visible'
-              : isHomepageRoute
-                ? 'overflow-x-hidden'
-                : 'overflow-hidden'
-          } ${isHomepageRoute ? 'pb-0' : 'pb-12'}`}
+          className={`relative w-full min-w-0 max-w-full flex-grow ${isApexDeckRoute ? 'overflow-visible' : 'overflow-hidden'} ${isHomepageRoute ? 'pb-0' : 'pb-12'}`}
         >
-          {isStickyDeckRoute ? (
-            <div className="min-h-full bg-transparent">
-              {currentOutlet}
-            </div>
+          {isApexDeckRoute ? (
+            <div className="min-h-full bg-transparent">{currentOutlet}</div>
           ) : (
             transitions((style, outlet) => (
-              <animated.div style={style} className="bg-transparent">
+              <animated.div
+                style={style}
+                className="bg-transparent"
+              >
                 {outlet}
               </animated.div>
             ))

@@ -45,7 +45,7 @@ const Resume = () => {
     const ro = new ResizeObserver(() => {
       const w = el.clientWidth;
       // Keep within 800px but fit container on small screens, with small padding
-      setPageWidth(Math.min(800, Math.max(320, w - 24)));
+      setPageWidth(Math.min(800, Math.max(1, w - 24)));
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -69,12 +69,13 @@ const Resume = () => {
   );
 
   return (
-    <animated.div style={animation} className="flex flex-col items-center h-full py-8">
-      <div className="w-full max-w-4xl h-full flex flex-col">
-        <div className="mb-4 flex justify-between items-center">
+    <animated.div style={animation} className="flex min-w-0 w-full flex-col items-center h-full px-4 py-8 sm:px-8">
+      <div className="w-full min-w-0 max-w-4xl h-full flex flex-col">
+        <div className="mb-4 flex flex-wrap justify-between items-center gap-3">
           <div className="flex items-center gap-4">
             <button
               onClick={goToPreviousPage}
+              aria-label="Previous page"
               disabled={pageNumber <= 1}
               className="p-2 rounded-full disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-200 transition-colors"
             >
@@ -85,6 +86,7 @@ const Resume = () => {
             </span>
             <button
               onClick={goToNextPage}
+              aria-label="Next page"
               disabled={pageNumber >= (numPages || 1)}
               className="p-2 rounded-full disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-200 transition-colors"
             >

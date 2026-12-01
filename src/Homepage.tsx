@@ -199,7 +199,7 @@ function Homepage() {
 
   return (
     <div className="relative w-full overflow-x-hidden">
-      <section className="relative px-4 pb-20 pt-4 sm:min-h-[calc(100dvh-var(--shell-nav-height,64px))] sm:px-24 sm:py-0 md:px-24 lg:px-24">
+      <section className="homepage-hero relative px-4 pb-20 pt-4 sm:min-h-[calc(100dvh-var(--shell-nav-height,64px))] sm:px-24 sm:py-0 md:px-24 lg:px-24">
         <div className="mx-auto flex min-h-[calc(100dvh-var(--shell-nav-height,64px)-1.5rem)] max-w-7xl flex-col items-center justify-start sm:min-h-[calc(100dvh-var(--shell-nav-height,64px))] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col text-center sm:w-1/2 sm:justify-center sm:pr-8 sm:text-left">
             <animated.div style={trail[0]}>
@@ -314,7 +314,7 @@ function Homepage() {
       </section>
 
       <section
-        className="relative scroll-mt-20 px-4 pb-8 pt-24 text-[#184027] sm:px-16 sm:pb-10 sm:pt-44 lg:px-24 lg:pt-56"
+        className="homepage-content relative scroll-mt-20 px-4 pb-8 pt-24 text-[#184027] sm:px-16 sm:pb-10 sm:pt-44 lg:px-24 lg:pt-56"
         id="design-build"
       >
         <div
