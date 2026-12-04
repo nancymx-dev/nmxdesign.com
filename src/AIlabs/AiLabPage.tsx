@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import AiLabBackground from './AiLabBackground';
 import { aiLabEntries } from './aiLabEntries';
 import type { AiLabEntryType } from './types';
@@ -81,6 +82,10 @@ function DarkProjectBentoCard({
 }
 
 export default function AiLabPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const showSkills = location.hash === '#skills';
+  const selectTab = (skills: boolean) => navigate({ pathname: '/ai-lab', hash: skills ? '#skills' : '#experiments' });
   const [selectedType, setSelectedType] = useState<AiLabEntryType | 'all'>('all');
 
   const featured = useMemo(() => {
@@ -124,7 +129,17 @@ export default function AiLabPage() {
             {heroDescription}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-6">
+          <div role="tablist" aria-label="Explore AI Lab" className="mt-10 flex flex-wrap gap-x-8 border-b border-[rgba(24,64,39,0.2)]">
+            {[{ label: 'Experiments & projects', skills: false }, { label: 'AI skills & agents', skills: true }].map((tab) => (
+              <button key={tab.label} type="button" role="tab" id={tab.skills ? 'tab-skills' : 'tab-experiments'} aria-controls={tab.skills ? 'panel-skills' : 'panel-experiments'} aria-selected={showSkills === tab.skills} tabIndex={showSkills === tab.skills ? 0 : -1}
+                onClick={() => selectTab(tab.skills)}
+                onKeyDown={(event) => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) { event.preventDefault(); const next = event.key === 'Home' ? false : event.key === 'End' ? true : !tab.skills; selectTab(next); document.getElementById(next ? 'tab-skills' : 'tab-experiments')?.focus(); } }}
+                className={`min-h-12 border-b-[3px] px-1 py-3 text-left font-pfMarletItalic text-lg italic sm:text-2xl ${showSkills === tab.skills ? 'border-[var(--brand-orange)] text-[var(--brand-green)]' : 'border-transparent text-[rgba(24,64,39,0.6)]'}`}>
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <div className={showSkills ? 'hidden' : 'mt-8 flex flex-wrap items-center gap-6'}>
             <div className="inline-flex items-center rounded-sm bg-[var(--brand-green)] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-sand)] shadow-[0_10px_22px_rgba(24,64,39,0.08)]">
               Browse by type
             </div>
@@ -170,7 +185,7 @@ export default function AiLabPage() {
           </div>
         </header>
 
-        <section className="mb-10">
+        <section id="panel-experiments" role="tabpanel" aria-labelledby="tab-experiments" hidden={showSkills} className="mb-10">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-stretch">
             {featured.index ? (
               <EndToEndExperimentBentoCard
@@ -211,6 +226,19 @@ export default function AiLabPage() {
               No entries yet.
             </div>
           ) : null}
+        </section>
+        <section id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" hidden={!showSkills}>
+          <div className="grid gap-10 pt-10 md:grid-cols-12 md:gap-12">
+            <div className="md:col-span-5">
+              <h2 className="font-pfMarlet text-5xl leading-tight text-[var(--brand-green)] sm:text-6xl">AI skills, made to share.</h2>
+              <p className="mt-6 text-lg leading-relaxed text-[rgba(24,64,39,0.75)]">A space for reusable instructions that help AI tools approach design work with more context and care.</p>
+              <a className="mt-7 inline-flex min-h-11 items-center font-bold text-[var(--brand-green)] underline decoration-[#aaaadd] underline-offset-4" href="https://github.com/nancymx-dev">Visit my GitHub profile</a>
+            </div>
+            <div className="rounded-3xl bg-white/80 p-7 shadow-[0_16px_40px_rgba(24,64,39,0.06)] sm:p-10 md:col-span-7">
+              <article className="border-b border-[rgba(24,64,39,0.16)] pb-7"><p className="text-sm font-bold text-[var(--brand-orange)]">Rovo agent</p><h3 className="mt-3 font-pfMarlet text-4xl text-[var(--brand-green)]">Design Brief Builder</h3><p className="mt-4 text-[rgba(24,64,39,0.75)]">A Rovo agent that gathers project context and creates a design brief to help designers get started.</p><Link className="mt-4 inline-flex min-h-11 items-center font-bold text-[var(--brand-green)] underline decoration-[#aaaadd] underline-offset-4" to="/ai-lab/design-brief-builder">Explore the Design Brief Builder</Link></article>
+              {[{title:'iPhone Duo check', description:'A guided way to review a screen across iPhone Duo layouts and explore design options for its different poses.', url:'https://github.com/nancymx-dev/iphone-duo-check-skill'}, {title:'UX content', description:'An AI skill that helps designers and others write UX content using UX writing guidelines.', url:'https://github.com/nancymx-dev/uxcontent-skill'}, {title:'Text zoom 200%', description:'A guided workflow for reviewing designs at 200% text size and identifying layout changes that support accessibility.', url:'https://github.com/nancymx-dev/text-zoom-200-skill'}].map(skill => <article key={skill.title} className="border-b border-[rgba(24,64,39,0.16)] py-7 last:border-0 last:pb-0"><h3 className="font-pfMarlet text-4xl text-[var(--brand-green)]">{skill.title}</h3><p className="mt-4 text-[rgba(24,64,39,0.75)]">{skill.description}</p><a className="mt-4 inline-flex min-h-11 items-center font-bold text-[var(--brand-green)] underline decoration-[#aaaadd] underline-offset-4" href={skill.url}>View {skill.title} on GitHub</a></article>)}
+            </div>
+          </div>
         </section>
       </div>
     </div>

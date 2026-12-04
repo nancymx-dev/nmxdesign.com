@@ -16,6 +16,7 @@ const UplinkPage = lazy(() => import('./UplinkPage.tsx'));
 const JiraPlaybookPage = lazy(() => import('./JiraPlaybookPage.tsx'));
 const ApexWrappedPage = lazy(() => import('./ApexWrappedPage.tsx'));
 const AiLabPage = lazy(() => import('./AIlabs/AiLabPage.tsx'));
+const DesignBriefBuilderPage = lazy(() => import('./AIlabs/DesignBriefBuilderPage.tsx'));
 const AiLabEntryPage = lazy(() => import('./AIlabs/AiLabEntryPage.tsx'));
 
 const routeFallback = (
@@ -53,6 +54,7 @@ const router = createBrowserRouter([
           { path: 'case-studies/:projectId', element: withSuspense(<ProjectPage />) },
 
           { path: 'ai-lab', element: withSuspense(<AiLabPage />) },
+          { path: 'ai-lab/design-brief-builder', element: withSuspense(<DesignBriefBuilderPage />) },
           { path: 'ai-lab/:entryId', element: withSuspense(<AiLabEntryPage />) },
         ],
       },
