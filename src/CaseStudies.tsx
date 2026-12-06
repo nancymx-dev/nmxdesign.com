@@ -1,8 +1,13 @@
+/// <reference types="vite/client" />
 import { animated, useTrail } from '@react-spring/web';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { type Project } from './AnimatedCard.tsx';
 import './case-studies-journal.css';
+
+const CaseStudiesMotionLab = import.meta.env.DEV
+  ? lazy(() => import('./CaseStudiesMotionLab'))
+  : null;
 
 const caseStudyItems: Project[] = [
   {
@@ -138,6 +143,9 @@ const CaseStudies = () => {
           </Link>
         ))}
       </animated.div>
+      {CaseStudiesMotionLab && typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('motion-lab') ? (
+        <Suspense fallback={null}><CaseStudiesMotionLab /></Suspense>
+      ) : null}
     </animated.section>
   );
 };

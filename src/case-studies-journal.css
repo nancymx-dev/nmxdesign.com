@@ -68,14 +68,15 @@
     1px 2px 4px #594f4314;
   transform: rotate(-0.8deg);
   text-decoration: none;
-  transition: transform 0.25s;
+  transition: transform 0.15s ease-out;
   color: inherit;
 }
 .case-journal-card:nth-child(even) {
   transform: rotate(0.7deg);
 }
-.case-journal-card:hover {
-  transform: translateY(-5px) rotate(0);
+.case-journal-card:hover,
+.case-journal-card:focus-visible {
+  transform: translateY(-3.5px) rotate(0) scale(1.025);
 }
 .case-journal-card:focus-visible {
   outline: 3px solid #736eb0;
@@ -228,7 +229,8 @@
   }
   .case-journal-card,
   .case-journal-card:nth-child(even),
-  .case-journal-card:hover {
+  .case-journal-card:hover,
+  .case-journal-card:focus-visible {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
@@ -244,6 +246,14 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .case-journal-card:hover,
+  .case-journal-card:focus-visible {
+    transform: rotate(-0.8deg);
+  }
+  .case-journal-card:nth-child(even):hover,
+  .case-journal-card:nth-child(even):focus-visible {
+    transform: rotate(0.7deg);
+  }
   .case-journal-card,
   .case-journal-stamp,
   .case-journal-stamp img,
@@ -255,5 +265,14 @@
   }
   .case-journal-media video {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 700px) {
+  .case-journal-card:hover,
+  .case-journal-card:focus-visible,
+  .case-journal-card:nth-child(even):hover,
+  .case-journal-card:nth-child(even):focus-visible {
+    transform: none;
   }
 }
